@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Kensho Aoki</title>
+    <!-- Google Fonts: Noto Sans JP for standard Japanese typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Root Variables & Reset --- */
+        :root {
+            --primary-color: #004b93; /* Baseball Blue (Darker) */
+            --secondary-color: #e3f2fd; /* Light Blue */
+            --dept-color: #7b1fa2;    /* Department Purple (Image Color) */
+            --stitch-color: #e60012;  /* Baseball Stitch Red */
+            --text-main: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --bg-color: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            /* 背景にうっすらとダイヤモンドのテクスチャを追加 */
+            background-image: radial-gradient(var(--secondary-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            /* 青と紫のグラデーションボーダーに変更 */
+            border-top: 4px solid var(--primary-color);
+            border-image: linear-gradient(to right, var(--primary-color) 60%, var(--dept-color) 100%) 1;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- Main Layout --- */
+        main {
+            margin-top: 80px; /* Space for fixed header */
+            padding-bottom: 4rem;
+        }
+
+        section {
+            padding: 4rem 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* タイトル装飾を野球のボールの縫い目風に変更 */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            /* 赤いステッチ風の破線 */
+            background: none;
+            border-bottom: 3px dashed var(--stitch-color);
+            margin: 10px auto 0;
+            opacity: 0.7;
+            transform: rotate(-2deg); /* 少し斜めにして縫い目感を出す */
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            text-align: center;
+            padding: 6rem 1.5rem 4rem;
+            /* ピンストライプ（ユニフォーム風）の背景 */
+            background-color: var(--white);
+            background-image: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 29px,
+                var(--secondary-color) 30px,
+                var(--secondary-color) 31px
+            );
+            border-bottom: 5px solid var(--primary-color);
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            max-width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ホームベース型の装飾を背景に追加（紫に変更して学科カラーを意識） */
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background-color: var(--dept-color); /* 紫に変更 */
+            opacity: 0.15;
+            transform: rotate(45deg);
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* プロフィールアイコン用のスタイル（ボールに戻しました） */
+        .avatar-placeholder {
+            width: 130px;
+            height: 130px;
+            background-color: var(--white);
+            /* ボール風の赤いステッチボーダー */
+            border: 3px dashed var(--stitch-color);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 4rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 0px var(--white);
+        }
+
+        .hero-title {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            background-color: rgba(255,255,255,0.8);
+            display: inline-block;
+            padding: 0 10px;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            background-color: var(--dept-color); /* 学科カラー（紫）に変更 */
+            color: var(--white);
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 6px rgba(123, 31, 162, 0.2);
+            border: 2px solid var(--white);
+        }
+
+        /* --- About Section --- */
+        .profile-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            /* 上部の線をグラデーション（青→紫）に */
+            background-image: linear-gradient(to right, var(--primary-color), var(--dept-color));
+            background-size: 100% 4px;
+            background-repeat: no-repeat;
+            background-position: top left;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .info-item {
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            transition: transform 0.2s ease;
+            position: relative;
+        }
+
+        .info-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-color);
+        }
+
+        /* アイコンのデフォルト色 */
+        .info-icon {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 学科関連のアイコンだけ紫にするクラス */
+        .icon-dept {
+            color: var(--dept-color);
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* --- Gakuchika Section --- */
+        .story-container {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .story-header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            /* ヘッダーにもピンストライプを薄く入れる */
+            background-image: repeating-linear-gradient(
+                45deg,
+                rgba(255,255,255,0.05),
+                rgba(255,255,255,0.05) 1px,
+                transparent 1px,
+                transparent 10px
+            );
+        }
+
+        .story-header i {
+            font-size: 1.8rem;
+        }
+
+        .story-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .story-body {
+            padding: 2.5rem;
+            position: relative;
+        }
+        
+        /* 背景に薄くバットのアイコンなどを入れる */
+        .story-body::before {
+            content: '\f432'; /* FontAwesome baseball-bat-ball */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 8rem;
+            color: var(--secondary-color);
+            opacity: 0.4;
+            transform: rotate(-15deg);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .story-text {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: var(--text-main);
+            text-align: justify;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ガクチカ写真用のスタイル（新規追加） */
+        .story-img-container {
+            margin: 2rem 0;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .story-img {
+            max-width: 100%;
+            height: auto;
+            max-height: 400px;
+            border-radius: 8px;
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+
+        /* Highlights for the text */
+        .highlight {
+            background: linear-gradient(transparent 70%, #ffcccc 70%); /* 薄い赤のマーカー */
+            font-weight: 700;
+        }
+
+        .achievement-box {
+            background-color: var(--secondary-color);
+            border: 2px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+            background-image: radial-gradient(#fff 15%, transparent 16%); /* ドット柄 */
+            background-size: 10px 10px;
+        }
+
+        .achievement-icon {
+            color: var(--stitch-color); /* トロフィーを赤や金に */
+            font-size: 2.2rem;
+            filter: drop-shadow(2px 2px 0 rgba(255,255,255,0.5));
+        }
+
+        .achievement-text {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #222;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+            /* 下線にも紫を取り入れる */
+            border-top: 4px solid var(--dept-color);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero-name {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .story-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .story-body {
+                padding: 1.5rem;
+            }
+            
+            .achievement-box {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-baseball-bat-ball"></i> <!-- 野球アイコン -->
+                My Portfolio
+            </div>
+            <!-- Simple Navigation Icons -->
+            <nav>
+                <a href="https://github.com/" target="_blank" style="margin-left: 15px; color: var(--text-light);"><i class="fab fa-github fa-lg"></i></a>
+                <a href="mailto:example@example.com" style="margin-left: 15px; color: var(--text-light);"><i class="fas fa-envelope fa-lg"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-content">
+                
+                <!-- プロフィール画像をボールのアイコンに戻しました -->
+                <div class="avatar-placeholder">
+                    <i class="fas fa-baseball"></i>
+                </div>
+                
+                <h1 class="hero-name">青木 健翔</h1>
+                <p class="hero-title">Information Technology Student</p>
+                <!-- 学科バッジを紫色に変更 -->
+                <div class="tag-badge">
+                    <i class="fas fa-university"></i> 日本大学 理工学部 応用情報工学科
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="profile-card">
+                <p style="margin-bottom: 2rem; color: var(--text-light);">
+                    情報工学を専攻し、システム開発や問題解決に情熱を注いでいます。<br>
+                    チームワーク（Team Play）を大切にし、論理的な思考で課題に取り組むことが得意です。
+                </p>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-id-card"></i></div>
+                        <div class="info-label">Name</div>
+                        <div class="info-value">青木 健翔</div>
+                    </div>
+                    <div class="info-item">
+                        <!-- 所属アイコンを学科カラーの紫に -->
+                        <div class="info-icon icon-dept"><i class="fas fa-school"></i></div>
+                        <div class="info-label">Affiliation</div>
+                        <div class="info-value">日本大学 理工学部<br>応用情報工学科</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gakuchika (Student Achievements) Section -->
+        <section id="gakuchika">
+            <h2 class="section-title">Achievement</h2>
+            <div class="story-container">
+                <div class="story-header">
+                    <i class="fas fa-users-rectangle"></i> <!-- チーム感のあるアイコン -->
+                    <h3>学生時代に力を入れたこと：部活動での組織改革</h3>
+                </div>
+                <div class="story-body">
+                    <p class="story-text">
+                        部活動に参加していた際に、課外授業が多くメンバー全員が揃って練習することが難しいという課題に直面しました。<br><br>
+                        この課題を克服するために、私達は練習方法を見直し、<span class="highlight">必ず全員が集まる日を定め、チーム練習を集中的に実施する方針</span>を確立しました。そして、集まれない日はメンバーそれぞれが自分の課題克服に焦点を当てた個別練習を徹底しました。
+                    </p>
+   
+                    <img src="スクリーンショット 2025-12-13 183632.png" alt="ホームページのスクリーンショット">
+                    </div>
+
+                    <p class="story-text">
+                        この計画的で自律的な練習体制を確立した結果、チーム全体の効率と意識が向上し、以下の成果を上げることができました。
+                    </p>
+                    
+                    <div class="achievement-box">
+                        <div class="achievement-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="achievement-text">
+                            関東大会出場およびインターハイ出場を達成
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p class="copyright">&copy; 2024 Kensho Aoki. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
